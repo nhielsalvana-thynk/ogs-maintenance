@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grading System | Temporarily unavailable</title>
+<meta name="description" content="The Homeschool Global Online Grading System is temporarily unavailable while we carry out maintenance.">
+<meta name="robots" content="noindex, nofollow">
+<!-- Re-check every 5 minutes, so an open tab lands on the login page once the system is back. -->
+<meta http-equiv="refresh" content="300">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 21.5 16 10l7 11.5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!--
+  EDIT ME
+  1. Logo: put the logo next to this file as "logo.png" and it replaces the text
+     wordmark automatically. (The old site used /img/HGLogo.png.)
+  2. Colours: change --accent below to the brand colour.
+  3. Contact line: un-comment the <p class="contact"> block near the bottom and
+     fill in a real address.
+-->
+
+<style>
+  :root {
+    --accent: #0f766e;
+    --accent-soft: #d9efec;
+    --bg: #f6f3ee;
+    --card: #ffffff;
+    --ink: #1c2b2a;
+    --muted: #5d6b69;
+    --line: #e7e2d9;
+    --warm: #e8a13a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --accent: #5cc8bd;
+      --accent-soft: #17332f;
+      --bg: #101716;
+      --card: #18211f;
+      --ink: #eaf1ef;
+      --muted: #9aaaa7;
+      --line: #26322f;
+      --warm: #f0b55c;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { height: 100%; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* soft background shapes */
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::before {
+    width: 520px; height: 520px;
+    top: -220px; right: -160px;
+    background: var(--accent-soft);
+    opacity: .8;
+  }
+  body::after {
+    width: 380px; height: 380px;
+    bottom: -190px; left: -140px;
+    background: var(--warm);
+    opacity: .16;
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 44px 44px 40px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 18px 48px -18px rgba(20,45,42,.22);
+  }
+
+  .brand { display: flex; align-items: center; min-height: 48px; margin-bottom: 36px; }
+  .brand img { display: block; max-height: 56px; max-width: 220px; width: auto; height: auto; }
+  .wordmark { display: flex; align-items: center; gap: 12px; }
+  .wordmark .mark {
+    width: 40px; height: 40px; flex: none;
+    border-radius: 11px;
+    background: var(--accent);
+    display: grid; place-items: center;
+  }
+  .wordmark .mark svg { width: 22px; height: 22px; }
+  .wordmark .name { font-weight: 700; font-size: 17px; line-height: 1.2; letter-spacing: -.01em; }
+  .wordmark .sub { display: block; font-weight: 500; font-size: 13.5px; color: var(--muted); letter-spacing: 0; }
+
+  .status {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 6px 13px 6px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13.5px; font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--warm); }
+  .dot::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: var(--warm);
+    animation: ping 2s ease-out infinite;
+  }
+  @keyframes ping { from { transform: scale(1); opacity: .7; } to { transform: scale(3.2); opacity: 0; } }
+
+  h1 {
+    margin: 0 0 14px;
+    font-size: clamp(28px, 6vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  p { margin: 0 0 14px; color: var(--muted); text-wrap: pretty; }
+  p strong { color: var(--ink); font-weight: 600; }
+
+  .notes {
+    list-style: none;
+    margin: 28px 0 0; padding: 22px 0 0;
+    border-top: 1px solid var(--line);
+    display: grid; gap: 14px;
+  }
+  .notes li { display: flex; gap: 13px; align-items: flex-start; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+  .notes svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--accent); }
+  .notes b { color: var(--ink); font-weight: 600; }
+
+  .contact { margin: 24px 0 0; font-size: 15.5px; }
+  a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+
+  footer {
+    position: relative; z-index: 1;
+    margin-top: 22px;
+    font-size: 13.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 520px) {
+    body { font-size: 16px; padding: 20px 14px; }
+    main { padding: 30px 24px 28px; border-radius: 16px; }
+    .brand { margin-bottom: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dot::after { animation: none; } }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="brand">
+    <img id="logo" src="logo.png" alt="Homeschool Global" hidden>
+    <div class="wordmark" id="wordmark">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5 12 5l8 13.5"/><path d="M8.2 13.5h7.6"/></svg>
+      </span>
+      <span class="name">Homeschool Global<span class="sub">Online Grading System</span></span>
+    </div>
+  </div>
+
+  <div class="status" role="status"><span class="dot" aria-hidden="true"></span>Maintenance in progress</div>
+
+  <h1>We&rsquo;ll be back soon.</h1>
+
+  <p>The <strong>Online Grading System</strong> is temporarily unavailable while we carry out maintenance on our server. We&rsquo;re sorry for the interruption.</p>
+  <p>We&rsquo;re working to bring it back as quickly as we can.</p>
+
+  <ul class="notes">
+    <li>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      <span><b>Nothing you need to do.</b> Please check back a little later and log in as usual.</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
+      <span><b>This page refreshes by itself</b> every few minutes, so you can leave it open.</span>
+    </li>
+  </ul>
+
+  <!--
+  <p class="contact">Need help in the meantime? Email <a href="mailto:REPLACE@example.com">REPLACE@example.com</a>.</p>
+  -->
+</main>
+
+<footer>Homeschool Global &middot; Online Grading System</footer>
+
+<script>
+  // Show logo.png if it exists (next to this file, or at the site root); otherwise keep the text wordmark.
+  (function () {
+    var img = document.getElementById('logo'), triedRoot = false;
+    function show() { img.hidden = false; document.getElementById('wordmark').hidden = true; }
+    img.addEventListener('load', show);
+    img.addEventListener('error', function () {
+      if (!triedRoot) { triedRoot = true; img.src = '/logo.png'; }
+    });
+    if (img.complete && img.naturalWidth) show();
+  })();
+</script>
+</body>
+</html>
